@@ -3,7 +3,7 @@ import { ArrowUpRight, Camera } from "lucide-react";
 import { brandMedia } from "./brand-media";
 
 export function HaircutGallery() {
-  const { instagram, photos } = brandMedia;
+  const { instagram, photos, posts } = brandMedia;
 
   return (
     <section className="haircut-gallery" id="cortes" aria-labelledby="gallery-title">
@@ -17,6 +17,32 @@ export function HaircutGallery() {
           Ver cortes en Instagram <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </header>
+      {posts.length > 0 && (
+        <ul className="gallery-embeds">
+          {posts.map(({ kind, shortcode, title }) => {
+            const permalink = `https://www.instagram.com/${kind}/${shortcode}/`;
+
+            return (
+              <li className="gallery-embed" key={permalink}>
+                <iframe
+                  src={`${permalink}embed/`}
+                  title={`${title} · Instagram de Barbería 4’28`}
+                  loading="lazy"
+                  allow="fullscreen"
+                  allowFullScreen
+                  referrerPolicy="no-referrer"
+                />
+                <div className="gallery-embed-caption">
+                  <h3>{title}</h3>
+                  <a href={permalink} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${title} en Instagram`}>
+                    Abrir en Instagram <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {photos.length > 0 && (
         <ul className="gallery-grid">
           {photos.map(({ src, width, height, alt, title, postUrl }) => (
