@@ -274,7 +274,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .wordmark-city { font-size: 8px; margin-top: 4px; }
   .wordmark-original { width: 44px; height: 44px; }
   .header-nav { gap: 5px; }
-  .header-link { font-size: 12px; padding-inline: 8px; min-height: 34px; gap: 5px; }
+  .header-link { font-size: 12px; padding-inline: 8px; min-height: 34px; gap: 5px; white-space: nowrap; }
   .header-gallery-link { border-color: transparent; padding-inline: 6px; }
   .main-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding-block: 15px 25px; }
   .hero { height: 344px; }
@@ -298,8 +298,11 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .footer-inner { min-height: 72px; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 6px; padding-block: 12px; }
 }
 
+@media (max-width: 440px) {
+  .header-nav .header-link svg { display: none; }
+}
+
 @media (max-width: 380px) {
-  .header-link svg:last-child:not(:first-child) { display: none; }
   .hero-copy h2 { font-size: 37px; }
   .hero { height: 320px; }
   .booking-card { padding-inline: 13px; }
@@ -311,8 +314,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .wordmark-original { width: 40px; height: 40px; }
   .wordmark-name { font-size: 18px; }
   .header-nav { gap: 3px; }
-  .header-link { padding-inline: 5px; white-space: nowrap; }
-  .header-link svg:first-child { display: none; }
+  .header-link { padding-inline: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
