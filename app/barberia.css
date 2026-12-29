@@ -311,7 +311,8 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .wordmark-original { width: 40px; height: 40px; }
   .wordmark-name { font-size: 18px; }
   .header-nav { gap: 3px; }
-  .header-link { padding-inline: 5px; }
+  .header-link { padding-inline: 5px; white-space: nowrap; }
+  .header-link svg:first-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
