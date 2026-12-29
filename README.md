@@ -40,3 +40,12 @@ coinciden en el teléfono y horario utilizados.
 
 La foto de portada es [una imagen ilustrativa de Unsplash](https://images.unsplash.com/photo-1503951914875-452162b0f3f1),
 no una foto del local; se usa bajo la [licencia de Unsplash](https://unsplash.com/license).
+
+### Logo y galería
+
+Guarda el logo oficial y las fotos de cortes en `public/` (por ejemplo, dentro
+de `public/galeria/`). Registra sus rutas y dimensiones en `app/brand-media.ts`.
+Para cada foto, agrega un título, un texto alternativo descriptivo y, si está
+disponible, el enlace a la publicación original. Sin fotos configuradas, la
+sección enlaza al perfil `@barberia428qro`; no carga publicaciones incrustadas ni
+requiere una sesión de Instagram para que funcione el resto de la página.

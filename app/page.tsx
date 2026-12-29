@@ -1,10 +1,18 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Clock3, MapPin, Scissors } from "lucide-react";
 import { formatTime, openingHours, shop, whatsappUrl } from "@/booking";
+import { brandMedia } from "./brand-media";
 import { BookingForm } from "./booking-form";
+import { HaircutGallery } from "./haircut-gallery";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 function Wordmark() {
+  const { logo } = brandMedia;
+
+  if (logo) {
+    return <Image {...logo} alt="" className="wordmark-original" />;
+  }
+
   return (
     <span className="wordmark">
       <span className="wordmark-seal"><Scissors strokeWidth={1.5} aria-hidden="true" /></span>
@@ -22,11 +30,14 @@ export default function Home() {
       <header className="site-header" id="inicio">
         <div className="site-shell header-inner">
           <a className="brand-link" href="#inicio" aria-label={`${shop.name}, inicio`}><Wordmark /></a>
-          <a className="header-link" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
-            <MapPin size={16} aria-hidden="true" />
-            <span>Cómo llegar</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+          <nav className="header-nav" aria-label="Navegación principal">
+            <a className="header-link header-gallery-link" href="#cortes">Cortes</a>
+            <a className="header-link" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin size={16} aria-hidden="true" />
+              <span>Cómo llegar</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
       </header>
 
@@ -77,6 +88,8 @@ export default function Home() {
             </dl>
           </div>
         </aside>
+
+        <HaircutGallery />
       </main>
 
       <footer className="site-footer">
