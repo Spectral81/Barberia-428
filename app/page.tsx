@@ -7,15 +7,9 @@ import { HaircutGallery } from "./haircut-gallery";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 function Wordmark() {
-  const { logo } = brandMedia;
-
-  if (logo) {
-    return <Image {...logo} alt="" className="wordmark-original" />;
-  }
-
   return (
     <span className="wordmark">
-      <span className="wordmark-seal"><Scissors strokeWidth={1.5} aria-hidden="true" /></span>
+      <Image {...brandMedia.logo} alt="" className="wordmark-original" unoptimized />
       <span>
         <span className="wordmark-name">Barbería <span>4’28</span></span>
         <span className="wordmark-city">Querétaro, MX</span>

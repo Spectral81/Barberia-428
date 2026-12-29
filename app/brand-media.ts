@@ -18,12 +18,12 @@ type InstagramPost = {
 
 export const brandMedia: {
   instagram: `https://www.instagram.com/${string}`;
-  logo: ShopImage | null;
+  logo: ShopImage;
   photos: readonly HaircutPhoto[];
   posts: readonly InstagramPost[];
 } = {
   instagram: "https://www.instagram.com/barberia428qro/",
-  logo: null,
+  logo: { src: "/logo-barberia.webp", width: 256, height: 256 },
   photos: [],
   posts: [
     { kind: "reel", shortcode: "DYXv3SFRaqn", title: "Corte clásico con textura" },

@@ -43,10 +43,12 @@ no una foto del local; se usa bajo la [licencia de Unsplash](https://unsplash.co
 
 ### Logo y galería
 
-Guarda el logo oficial y las fotos de cortes en `public/` (por ejemplo, dentro
-de `public/galeria/`). Registra sus rutas y dimensiones en `app/brand-media.ts`.
-Para cada foto, agrega un título, un texto alternativo descriptivo y, si está
-disponible, el enlace a la publicación original.
+El encabezado y el icono de pestaña usan el sello de la imagen original de la
+barbería (`public/logo-barberia.webp` y `app/icon.png`).
+
+Guarda las fotos de cortes en `public/galeria/` y registra sus rutas y
+dimensiones en `app/brand-media.ts`. Para cada foto, agrega un título, un texto
+alternativo descriptivo y, si está disponible, el enlace a la publicación original.
 
 Para incrustar publicaciones públicas de Instagram, registra `kind` (`p` o
 `reel`), el código de la publicación (`shortcode`) y el título en `posts` de

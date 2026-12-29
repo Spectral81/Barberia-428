@@ -36,13 +36,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
 .header-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 12px; }
 .brand-link { display: inline-flex; border-radius: 6px; }
 .wordmark { display: flex; align-items: center; gap: 12px; }
-.wordmark-original { width: auto; height: auto; max-width: 154px; max-height: 54px; object-fit: contain; }
-.wordmark-seal {
-  width: 43px; height: 43px; display: grid; place-items: center; flex: none;
-  border: 1px solid #9b7549; border-radius: 50%; color: var(--brass-light);
-  box-shadow: inset 0 0 0 3px #211a15, inset 0 0 0 4px #5c4532;
-}
-.wordmark-seal svg { width: 20px; transform: rotate(-20deg); }
+.wordmark-original { width: 56px; height: 56px; flex: none; object-fit: contain; border-radius: 50%; }
 .wordmark-name { display: block; font: 600 24px/1 var(--serif); white-space: nowrap; letter-spacing: -.025em; }
 .wordmark-name span { color: var(--brass-light); }
 .wordmark-city { display: block; margin-top: 6px; color: #e0cdb6; font-size: 9px; font-weight: 650; letter-spacing: .24em; text-transform: uppercase; }
@@ -275,11 +269,10 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
 @media (max-width: 760px) {
   .site-shell { width: min(560px, calc(100% - 28px)); }
   .header-inner { min-height: 64px; }
-  .wordmark-seal { width: 37px; height: 37px; }
   .wordmark { gap: 8px; }
   .wordmark-name { font-size: 21px; }
   .wordmark-city { font-size: 8px; margin-top: 4px; }
-  .wordmark-original { max-width: 120px; max-height: 44px; }
+  .wordmark-original { width: 44px; height: 44px; }
   .header-nav { gap: 5px; }
   .header-link { font-size: 12px; padding-inline: 8px; min-height: 34px; gap: 5px; }
   .header-gallery-link { border-color: transparent; padding-inline: 6px; }
