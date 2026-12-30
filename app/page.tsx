@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Clock3, MapPin, Scissors } from "lucide-react"
 import { formatTime, openingHours, shop, whatsappUrl } from "@/booking";
 import { brandMedia } from "./brand-media";
 import { BookingForm } from "./booking-form";
+import { GoogleReviews } from "./google-reviews";
 import { HaircutGallery } from "./haircut-gallery";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
@@ -26,6 +27,7 @@ export default function Home() {
           <a className="brand-link" href="#inicio" aria-label={`${shop.name}, inicio`}><Wordmark /></a>
           <nav className="header-nav" aria-label="Navegación principal">
             <a className="header-link header-gallery-link" href="#cortes">Cortes</a>
+            <a className="header-link header-reviews-link" href="#opiniones">Opiniones</a>
             <a className="header-link" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
               <MapPin size={16} aria-hidden="true" />
               <span>Cómo llegar</span>
@@ -84,6 +86,7 @@ export default function Home() {
         </aside>
 
         <HaircutGallery />
+        <GoogleReviews />
       </main>
 
       <footer className="site-footer">

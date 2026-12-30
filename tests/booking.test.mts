@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, appointmentSlots, firstBookingDay, services, shopClock, whatsappUrl } from "../booking.ts";
+import { addDays, appointmentSlots, firstBookingDay, services, shop, shopClock, whatsappUrl } from "../booking.ts";
+import { googleReviews } from "../reviews.ts";
 
 test("the booking calendar uses Querétaro dates rather than UTC or the visitor's zone", () => {
   const now = new Date("2026-07-12T03:30:00Z");
@@ -53,4 +54,14 @@ test("a blank optional note is omitted", () => {
     note: "   ",
   })).searchParams.get("text")!;
   assert.doesNotMatch(text, /Nota:/);
+});
+
+test("Google Maps quotes keep the public rating and the shop listing", () => {
+  assert.equal(googleReviews.mapsUrl, shop.mapsUrl);
+  assert.equal(googleReviews.rating, 4.8);
+  assert.equal(googleReviews.count, 96);
+  assert.equal(googleReviews.quotes.length, 5);
+  assert.ok(googleReviews.quotes.every(({ stars }) => stars === 5));
+  assert.match(googleReviews.quotes[0].text, /10 de 10/);
+  assert.match(googleReviews.quotes[4].text, /Dany es un muy buen barbero/);
 });

@@ -34,7 +34,10 @@ prefijo `52` y sin `+`), dirección, enlace a Maps, horario y servicios. Las
 duraciones son orientativas. No se requieren credenciales.
 
 La [ficha de Google Maps](https://maps.app.goo.gl/cNncRNtJM67WYAnA8) identifica
-el negocio. La [ficha pública](https://exa.ai/library/place/h6y9s26fyn6) y
+el negocio. `reviews.ts` guarda la calificación pública y las opiniones que
+Google Maps muestra sin iniciar sesión. El enlace **Ver las 96 opiniones** abre
+esa ficha; no se consulta Google en cada visita. La
+[ficha pública](https://exa.ai/library/place/h6y9s26fyn6) y
 [Cylex](https://www.cylex.mx/quer%c3%a9taro-quer%c3%a9taro/barberia+428+queretaro-12396215.html)
 coinciden en el teléfono y horario utilizados.
 
