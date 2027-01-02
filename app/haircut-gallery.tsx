@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowUpRight, Camera } from "lucide-react";
 import { brandMedia } from "./brand-media";
+import { PhotoSlideshow } from "./photo-slideshow";
 
 export function HaircutGallery() {
   const { instagram, photos, posts } = brandMedia;
@@ -17,6 +17,7 @@ export function HaircutGallery() {
           Ver cortes en Instagram <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </header>
+      {photos.length > 0 && <PhotoSlideshow photos={photos} />}
       {posts.length > 0 && (
         <ul className="gallery-embeds">
           {posts.map(({ kind, shortcode, title }) => {
@@ -41,24 +42,6 @@ export function HaircutGallery() {
               </li>
             );
           })}
-        </ul>
-      )}
-      {photos.length > 0 && (
-        <ul className="gallery-grid">
-          {photos.map(({ src, width, height, alt, title, postUrl }) => (
-            <li key={src}>
-              <figure className="gallery-photo">
-                <Image src={src} width={width} height={height} sizes="(max-width: 760px) 50vw, (max-width: 1240px) 33vw, 374px" alt={alt} />
-                <figcaption>
-                  {postUrl ? (
-                    <a href={postUrl} target="_blank" rel="noopener noreferrer" aria-label={`${title} en Instagram`}>
-                      {title} <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  ) : title}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
         </ul>
       )}
     </section>

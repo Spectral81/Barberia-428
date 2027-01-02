@@ -49,9 +49,10 @@ no una foto del local; se usa bajo la [licencia de Unsplash](https://unsplash.co
 El encabezado y el icono de pestaña usan el sello de la imagen original de la
 barbería (`public/logo-barberia.webp` y `app/icon.png`).
 
-Guarda las fotos de cortes en `public/galeria/` y registra sus rutas y
-dimensiones en `app/brand-media.ts`. Para cada foto, agrega un título, un texto
-alternativo descriptivo y, si está disponible, el enlace a la publicación original.
+La presentación de fotos usa `public/galeria/<nombre>.webp` (768 × 1024) y una
+miniatura con el mismo nombre en `public/galeria/miniaturas/` (240 × 320). Para
+agregar, quitar o reordenar fotos, edita `photos` en `app/brand-media.ts`: cada
+una lleva `file` (el nombre sin extensión), un título y un texto alternativo.
 
 Para incrustar publicaciones públicas de Instagram, registra `kind` (`p` o
 `reel`), el código de la publicación (`shortcode`) y el título en `posts` de
