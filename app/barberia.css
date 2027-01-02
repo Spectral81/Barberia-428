@@ -210,58 +210,53 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
 .review-number { text-align: center; color: var(--muted-ink); font-size: 12px; margin-top: -6px; }
 .review-edit { justify-self: center; color: var(--brass-ink); }
 
-.haircut-gallery {
-  grid-column: 1 / -1;
-  scroll-margin-top: 16px;
-  border: 1px solid #5d4430;
-  border-radius: 14px;
-  padding: clamp(20px, 3.2vw, 36px);
-  color: #fff7ec;
-  background: #291f18;
-}
+.haircut-gallery { grid-column: 1 / -1; min-width: 0; scroll-margin-top: 16px; padding-block: 24px 16px; }
 .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
-.gallery-heading .eyebrow { color: var(--brass-light); }
 .gallery-heading h2 {
   font: 610 clamp(34px, 4vw, 48px)/1.07 var(--serif);
   letter-spacing: -.05em;
   margin-top: 5px;
 }
-.gallery-heading h2 + p { color: #e0cdb6; font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.gallery-heading h2 + p { color: var(--muted-ink); font-size: 14px; line-height: 1.5; margin-top: 8px; }
 .gallery-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none;
-  border: 1px solid #ab8054; color: #ffe2bb; border-radius: 6px; padding: 10px 13px;
+  border: 1px solid #dec8a8; color: var(--brass-ink); border-radius: 6px; padding: 10px 13px;
   min-height: 42px; font-size: 13px; font-weight: 720;
 }
-.gallery-link:hover { background: #463221; }
-.gallery-link:focus-visible, .gallery-embed a:focus-visible { outline-color: var(--brass-light); }
-.gallery-embeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 380px)); justify-content: center; gap: 16px; list-style: none; margin-top: 24px; }
-.gallery-embed { container-type: inline-size; min-width: 0; border: 1px solid #644d37; border-radius: 9px; background: #34261c; }
-.gallery-embed iframe { display: block; width: 100%; height: calc(125cqw + 195px); border: 0; border-radius: 8px 8px 0 0; background: #fff; }
-.gallery-embed-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 11px 13px; }
-.gallery-embed-caption h3 { font-size: 13px; font-weight: 720; }
-.gallery-embed-caption a { display: inline-flex; align-items: center; gap: 4px; color: #ffe2bb; font-size: 12px; }
-.gallery-embed-caption a:hover { text-decoration: underline; }
-.slideshow { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(20px, 3.2vw, 40px); margin-top: 24px; }
-.slideshow-track {
-  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
-  list-style: none; aspect-ratio: 3 / 4; border-radius: 9px; background: #34261c;
+.gallery-link:hover { background: var(--tint); }
+
+.carousel { --card: calc((100% - 24px) / 3.4); position: relative; margin-top: 24px; }
+.carousel-track { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; list-style: none; cursor: grab; }
+.carousel-track:active { cursor: grabbing; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track li { flex: 0 0 var(--card); scroll-snap-align: start; }
+.carousel-card { display: block; user-select: none; cursor: inherit; }
+.carousel-photo { display: block; position: relative; overflow: hidden; background: #34261c; }
+.carousel-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.carousel-photo::after { content: ""; position: absolute; inset: 0; background: #1d130d99; opacity: 0; transition: opacity .2s; }
+.carousel-action {
+  position: absolute; z-index: 1; left: 50%; bottom: 12%; translate: -50% 0; padding: 11px 20px;
+  background: var(--card-paper); color: var(--ink); font-size: 13px; font-weight: 720; white-space: nowrap;
+  cursor: pointer; opacity: 0; transition: opacity .2s;
 }
-.slideshow-track::-webkit-scrollbar { display: none; }
-.slideshow-track li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.slideshow-track img { width: 100%; height: 100%; object-fit: cover; }
-.slideshow-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; }
-.slideshow-status { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-.slideshow-count { color: var(--brass-light); font-size: 13px; font-variant-numeric: tabular-nums; }
-.slideshow-status h3 { font: 600 clamp(25px, 2.8vw, 34px)/1.15 var(--serif); letter-spacing: -.03em; margin-top: 4px; }
-.slideshow-controls { display: flex; gap: 8px; }
-.slideshow-controls button { width: 44px; height: 44px; border-color: #ab8054; border-radius: 6px; background: transparent; color: #ffe2bb; }
-.slideshow-controls button:hover { background: #463221; color: #ffe2bb; }
-.slideshow-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; }
-.slideshow-thumbs button { display: block; width: 100%; border-radius: 6px; overflow: hidden; opacity: .62; transition: opacity .15s; }
-.slideshow-thumbs button:hover { opacity: 1; }
-.slideshow-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px #291f18, 0 0 0 4px var(--brass-light); }
-.slideshow-thumbs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.slideshow :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+.carousel-title { display: block; padding: 14px 6px 4px; text-align: center; font-size: 14px; font-weight: 750; text-transform: uppercase; letter-spacing: .02em; }
+.carousel-card:focus-visible { outline-offset: -3px; }
+.carousel-card:focus-visible .carousel-photo::after, .carousel-card:focus-visible .carousel-action { opacity: 1; }
+@media (hover: hover) {
+  .carousel-card:hover .carousel-photo::after, .carousel-card:hover .carousel-action { opacity: 1; }
+}
+@media (pointer: coarse) {
+  .carousel-track { scroll-snap-type: x mandatory; }
+}
+.carousel .carousel-arrow {
+  position: absolute; z-index: 2; top: calc((100% - 38px) / 2); translate: 0 -50%; width: 44px; height: 44px;
+  border: 0; border-radius: 8px; background: #211a15d9; color: #fff7ec;
+}
+.carousel .carousel-arrow:hover { background: #211a15; }
+.carousel .carousel-arrow:disabled { opacity: 0; }
+.carousel-arrow svg { width: 22px; height: 22px; }
+.carousel-previous { left: 10px; }
+.carousel-next { right: 10px; }
 
 .google-reviews {
   grid-column: 1 / -1;
@@ -296,8 +291,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
 .review-card strong { font-size: 14px; }
 .review-card time { color: var(--muted-ink); font-size: 12px; }
 .review-card blockquote { color: var(--ink); font-size: 14px; line-height: 1.5; }
-.reviews-more { margin-top: 22px; color: var(--brass-ink); border-color: #dec8a8; }
-.reviews-more:hover { background: var(--tint); }
+.reviews-more { margin-top: 22px; }
 
 .site-footer { margin-top: auto; border-top: 1px solid #e0d7c9; }
 .footer-inner { min-height: 61px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted-ink); font-size: 12px; }
@@ -315,7 +309,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .visit-card { padding-inline: 15px; }
   .hour-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slideshow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carousel { --card: calc((100% - 16px) / 2.4); }
 }
 
 @media (max-width: 760px) {
@@ -347,8 +341,7 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
   .visit-card { padding: 17px 18px; }
   .header-reviews-link { display: none; }
   .gallery-heading { align-items: start; flex-direction: column; }
-  .slideshow { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .slideshow-thumbs { gap: 6px; }
+  .carousel { --card: 74%; }
   .reviews-heading { align-items: start; flex-direction: column; }
   .reviews-score { justify-items: start; }
   .reviews-grid { grid-template-columns: 1fr; }
@@ -375,6 +368,5 @@ button:not(:disabled), label:has(input[type="radio"]:not(:disabled)) { cursor: p
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slideshow-track { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

@@ -10,17 +10,10 @@ export type HaircutPhoto = {
   alt: string;
 };
 
-type InstagramPost = {
-  kind: "p" | "reel";
-  shortcode: string;
-  title: string;
-};
-
 export const brandMedia: {
   instagram: `https://www.instagram.com/${string}`;
   logo: ShopImage;
   photos: readonly HaircutPhoto[];
-  posts: readonly InstagramPost[];
 } = {
   instagram: "https://www.instagram.com/barberia428qro/",
   logo: { src: "/logo-barberia.webp", width: 256, height: 256 },
@@ -33,8 +26,5 @@ export const brandMedia: {
     { file: "nuca-desvanecida", title: "Nuca desvanecida", alt: "Corte corto con la nuca desvanecida, visto desde atrás." },
     { file: "contorno-natural", title: "Contorno natural", alt: "Cabello oscuro con volumen y contorno natural alrededor de la oreja." },
     { file: "corte-con-textura", title: "Corte con textura", alt: "Corte con textura y volumen en la parte superior, visto desde atrás." },
-  ],
-  posts: [
-    { kind: "reel", shortcode: "DYXv3SFRaqn", title: "Corte clásico con textura" },
   ],
 };
