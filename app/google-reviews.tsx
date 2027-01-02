@@ -23,7 +23,7 @@ export function GoogleReviews() {
           <p>Opiniones públicas de la ficha de Google Maps, consultadas el {retrieved}.</p>
         </div>
         <p className="reviews-score">
-          <strong>{rating.toFixed(1).replace(".", ",")}</strong>
+          <strong>{rating.toFixed(1)}</strong>
           <span>de 5 · {count} opiniones</span>
         </p>
       </header>
